@@ -101,6 +101,9 @@ func Replay(j Job) State {
 		switch e.Kind {
 		case KindStatus:
 			s.Status, s.StatusOn, s.lastStatus = e.Status, e.On, e.Seq
+			if e.Status == Ready {
+				s.MessageSent = nil // a message for an earlier, taken-back ready does not tell them about this one
+			}
 			if e.Status == Collected {
 				s.CollectedOn = e.On
 			}

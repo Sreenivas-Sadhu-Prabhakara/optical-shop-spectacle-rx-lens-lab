@@ -71,3 +71,31 @@ func TestFailedWriteChangesNothing(t *testing.T) {
 		}
 	})
 }
+
+// Review bug: valid JSON that is not this tool's book ("{}", another tool's
+// data file) opened as an empty book, and the first save overwrote it.
+func TestForeignFileRefused(t *testing.T) {
+	for name, content := range map[string]string{
+		"empty object":     "{}",
+		"null lists":       `{"customers":null,"prescriptions":null,"jobs":null}`,
+		"another tool's":   `{"settings":{"currency":"INR"},"entries":[{"seq":1,"kind":"patient"}]}`,
+		"one list missing": `{"settings":{},"customers":[],"prescriptions":[],"next":{}}`,
+	} {
+		path := filepath.Join(t.TempDir(), "f-data.json")
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := OpenStore(path); err == nil || !strings.Contains(err.Error(), path) {
+			t.Errorf("%s: opened, or error does not name the file: %v", name, err)
+		}
+	}
+	// A book this tool saved, even an empty one, still opens.
+	path := filepath.Join(t.TempDir(), "ok-data.json")
+	s, _ := OpenStore(path)
+	if err := s.Write(func(b *optical.Book) error { b.Settings.Country = "IN"; return nil }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenStore(path); err != nil {
+		t.Fatalf("own empty book refused: %v", err)
+	}
+}

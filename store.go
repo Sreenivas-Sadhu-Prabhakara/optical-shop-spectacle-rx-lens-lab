@@ -56,6 +56,15 @@ func OpenStore(path string) (*Store, error) {
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
 	}
+	// Every book this tool saves has these lists. Without them the file is someone
+	// else's, and opening it as an empty book would overwrite it at the first save.
+	var keys map[string]json.RawMessage
+	_ = json.Unmarshal(raw, &keys)
+	for _, k := range []string{"customers", "prescriptions", "jobs"} {
+		if v, ok := keys[k]; !ok || string(bytes.TrimSpace(v)) == "null" {
+			return nil, fmt.Errorf("the data file %s has no %s list, so it is not this tool's book: put your backup copy in its place, or point -data at a new file", absolute, k)
+		}
+	}
 	loaded.Normalise()
 	s.book = loaded
 	return s, nil
