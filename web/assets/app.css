@@ -1,0 +1,124 @@
+/* Optical shop Rx & lab orders: the few components the shared kit does not
+   carry. Built from the kit's tokens so light and dark both work. No inline
+   style attributes anywhere: the page's policy forbids them. */
+
+.hero.compact { padding: 30px 0 18px; }
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: 1.02rem; }
+.panel h4 { margin: 20px 0 8px; font-size: .95rem; }
+.panel h4 .hint, .hint { font-size: .82rem; font-weight: 400; color: var(--ink-3); }
+p.hint { margin: 0 0 10px; max-width: 72ch; }
+.prose-p { font-size: .9rem; color: var(--ink-2); max-width: 72ch; }
+.prose-p code { font-family: var(--mono); font-size: .82rem; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.setup { margin-top: 0; }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+a.btn { display: inline-block; text-decoration: none; }
+a.btn.primary { color: #fff; }
+.field.narrow { max-width: 360px; }
+.label-sp { display: block; font-size: .85rem; margin-bottom: 5px; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+input[type=date], input[type=tel] {
+  width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+}
+input[type=date]:focus, input[type=tel]:focus { outline: 2px solid var(--tool); outline-offset: 1px; }
+label.check { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; color: var(--ink-2); margin: 4px 0 12px; }
+label.check input { margin-top: 4px; accent-color: var(--tool); }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 110px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.counts .c .l { font-size: .74rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.ready { border-left: 3px solid var(--ok); }
+
+/* cards: every list is a stack of cards, so nothing scrolls sideways on a phone */
+ul.cards { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+.cardbtn { display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left; font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); padding: 10px 12px; }
+.cardbtn:hover { border-color: var(--ink-3); }
+.cardbtn:focus-visible { outline: 2px solid var(--tool); outline-offset: 1px; }
+.cardbtn .top, .rxcard .top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.sub2 { display: block; font-size: .8rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: .85rem; }
+.warn, .warnt { display: block; font-size: .82rem; color: var(--warn); }
+.alert { font-size: .86rem; color: var(--bad); border-left: 3px solid var(--bad); background: var(--surface-2); padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+
+.rxcard { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: var(--surface); }
+.rxcard.old { opacity: .8; border-style: dashed; }
+.rxcard .btnrow { margin-top: 8px; }
+ul.readback { margin: 6px 0; padding-left: 18px; font-size: .88rem; color: var(--ink-2); }
+ul.problems { margin: 6px 0 10px; padding-left: 18px; font-size: .86rem; }
+ul.problems.bad { color: var(--bad); }
+ul.problems.warn { color: var(--warn); }
+
+/* status chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .72rem; padding: 3px 8px;
+  border-radius: 6px; white-space: nowrap; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.s-ready { color: var(--ok); }
+.chip.s-ready::before { background: var(--ok); }
+.chip.s-fitted::before, .chip.s-at-lab::before { background: var(--tool); }
+.chip.s-cancelled { color: var(--bad); }
+.chip.s-cancelled::before { background: var(--bad); }
+
+.subcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 14px; margin: 14px 0; }
+.subcard h4 { margin-top: 0; }
+.subcard input, .subcard select { background: var(--surface); }
+.msg { font-size: .95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.row2.mark { margin-top: 12px; }
+
+dl.facts { display: grid; grid-template-columns: 200px 1fr; gap: 6px 14px; font-size: .88rem; margin: 10px 0; }
+dl.facts dt { color: var(--ink-3); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+ol.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .88rem; }
+ol.timeline li { border-left: 3px solid var(--tool); padding: 4px 10px; background: var(--surface-2); border-radius: 0 6px 6px 0; }
+ol.timeline li.voided { border-left-color: var(--line-2); }
+ol.timeline li.voided .what { text-decoration: line-through; color: var(--ink-3); }
+ol.timeline .seq { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); }
+
+/* the lab order: wraps instead of scrolling, every value carries its label */
+div.order { font-family: var(--mono); font-size: .82rem; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px; color: var(--ink); white-space: pre-wrap; }
+div.order .oline { display: block; }
+div.order .pair { display: inline-block; overflow-wrap: anywhere; }
+
+fieldset.eye, fieldset.coats { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 2px; margin: 0 0 14px; }
+fieldset legend { font-weight: 700; font-size: .9rem; padding: 0 6px; }
+.eyegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.eyegrid .field { margin-bottom: 10px; }
+details.prism { margin: 0 0 8px; font-size: .85rem; }
+details.prism summary { cursor: pointer; color: var(--ink-2); margin-bottom: 8px; }
+#o-coatings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 14px; }
+
+@media (max-width: 640px) {
+  .row2, .row3 { grid-template-columns: 1fr; gap: 0; }
+  .eyegrid { grid-template-columns: repeat(2, 1fr); }
+  dl.facts { grid-template-columns: 1fr; gap: 0; }
+  dl.facts dd { margin-bottom: 8px; }
+  #o-coatings { grid-template-columns: 1fr; }
+  .label-sp { display: none; }
+}
+
+/* printing the lab order prints the order and nothing else */
+@media print {
+  body.print-order main > *:not(#panel-jobs), body.print-order .foot,
+  body.print-order #panel-jobs > *:not(#job-detail), body.print-order #job-detail > *:not(#job-order) { display: none !important; }
+  body.print-order div.order { border: none; background: #fff; color: #000; font-size: 11pt; }
+}
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* [hidden] must win over every display rule above (label.check is flex):
+   a checkbox shown when it should be hidden reads as a step that applies. */
+[hidden] { display: none !important; }
+.topbar .brand { white-space: nowrap; }
+.topbar .wrap > .tag { flex: 1 1 0; text-align: right; }

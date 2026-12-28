@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Optical Shop: Spectacle Rx &amp; Lens-Lab Order Manager · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for optical shops in India and the Philippines: record the spectacle prescription per eye, send the lab a complete order, track each job from ordered to collected, prepare the ready-for-collection SMS, and keep the Rx and warranty on file for the next visit.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Rx &amp; Lab Orders <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Health · optical shops · India and the Philippines</p>
+    <h1>Spectacle Rx and lens-lab order manager</h1>
+    <p class="lede">The prescription is written on a slip, the lens is ordered from the lab by phone, and three days later nobody can say whether the customer's glasses are ready. This keeps the Rx per eye, sends the lab an order with every parameter it needs, follows each job from ordered to collected, and keeps the Rx and warranty for the next visit and for remakes.</p>
+    <div class="who">
+      <span class="pill">Optical retail shops and optometry practices</span>
+      <span class="pill">One binary, runs on your own machine</span>
+      <span class="pill">Sends nothing: you send the SMS</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>It reads the prescription the way a lab will.</strong> SPH, CYL, axis and ADD per eye, in quarter-dioptre steps; prism and base if the slip has them; PD as one binocular figure or right and left. It refuses a power typed without a sign, because an unsigned <code>2.25</code> is how a minus lens gets made plus. It refuses an axis with no cylinder (the cylinder was probably missed), a cylinder with no axis, axis 0 (write 180), and a right-plus-left PD that does not add up to the binocular figure. Before anything is saved it reads the prescription back in words, for you to hold against the slip.</p>
+    <p><strong>It writes a lab order the lab can make.</strong> It will not save an order for a progressive without a fitting height per eye, a bifocal without a segment height, reading glasses without an ADD and a near PD, or a tint without a colour and depth. Every power on the order is labelled with its eye, R (OD) or L (OS). The same lenses are also printed in the other cylinder form, so a lab working in plus cylinder can check the transposition instead of doing it in its head.</p>
+    <p><strong>Reading glasses go to the lab at the reading power.</strong> A reading-only single-vision lens is surfaced at distance SPH plus ADD. Sent at the distance power, it comes back as the wrong pair of glasses. The order prints the near power as the power to make, and shows the sum it came from.</p>
+    <p><strong>It tracks the job, and a job only moves forward.</strong> Ordered, at the lab, fitted, ready for collection, collected; or cancelled, with a reason. Marking a job ready asks you to tick that you checked the finished lenses against the order. A step recorded by mistake is taken back with a reason, and stays in the history, struck through. Nothing in a job's history is ever edited or deleted.</p>
+    <p><strong>It prepares the "ready" message and never pretends to have sent it.</strong> When a job is ready the page gives you an <code>sms:</code> link and a WhatsApp link with the message filled in. They open on your own phone and you press send. Afterwards you mark the customer as told. If a job is taken back from ready after the customer was told, the job says so in red until it is ready again.</p>
+    <p><strong>It keeps the Rx and warranty for the next visit.</strong> A prescription is never changed once saved. A mistake is put right by a correction that names the original. Before you save the correction, the tool lists the jobs already ordered on the old figures. Afterwards those jobs stay flagged, and it refuses new orders on the old Rx. Each job keeps its own copy of the prescription it was made on. Warranty, in months on your own terms, runs from the day of collection. A remake links back to the original and shows where the original's warranty stood on the day the remake was opened.</p>
+    <p><strong>It catches one customer typed twice.</strong> "A. Rao" and "Asha Rao", or a second record with the same mobile number, is stopped with the existing record beside it. You open that record, or confirm the new one is a different person, for example a family member sharing a phone.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>The names, numbers and prescription here are invented to show the arithmetic. Do not copy them.</p>
+    <p>The slip says: right <code>+1.25 −0.50 × 170</code>, left <code>+1.00 −0.75 × 10</code>, ADD <code>+2.25</code> both eyes, PD 31.5 / 32, near PD 60. The customer wants progressives first, and later a reading pair as a remake.</p>
+    <pre tabindex="0">R (OD)  SPH +1.25  CYL -0.50  AXIS 170  ADD +2.25
+L (OS)  SPH +1.00  CYL -0.75  AXIS 10  ADD +2.25
+Cross-check, the same lenses in the other cylinder form:
+R (OD)  SPH +0.75  CYL +0.50  AXIS 80  (plus cylinder)
+L (OS)  SPH +0.25  CYL +0.75  AXIS 100  (plus cylinder)
+PD: distance 63.5 mm (right 31.5, left 32.0, monocular), near 60.0 mm
+Fitting height: R 18.0 mm, L 18.5 mm</pre>
+    <p>By hand, transposition is: new sphere = sphere + cylinder, cylinder changes sign, axis turns 90°. Right: +1.25 + (−0.50) = +0.75; −0.50 becomes +0.50; 170 + 90 = 260, less 180 = 80. Left: +1.00 + (−0.75) = +0.25; +0.75; 10 + 90 = 100. PD: 31.5 + 32 = 63.5 mm.</p>
+    <p>The reading-pair remake goes to the lab at the near power:</p>
+    <pre tabindex="0">READING GLASSES: surface the NEAR power below (distance SPH + ADD). Do not make the distance power.
+R (OD)  SPH +3.50  CYL -0.50  AXIS 170  (from distance SPH +1.25 + ADD +2.25)
+L (OS)  SPH +3.25  CYL -0.75  AXIS 10  (from distance SPH +1.00 + ADD +2.25)
+PD: near 60.0 mm</pre>
+    <p>With a 12-month lens warranty, glasses collected on 28 December 2026 are covered through 27 December 2027: the day before the same date a year later. When that date does not exist, the warranty runs to the last day of the month: one month from 31 January covers through 28 February.</p>
+
+    <h2>The rules it implements</h2>
+    <p>No statute, rate, form number or deadline is printed or applied by this tool. The checks above are optical conventions and this tool's own sanity limits, stated as such:</p>
+    <ul>
+      <li>Transposition between plus and minus cylinder, and near power = distance sphere + ADD: standard optics, tested in the code.</li>
+      <li>Sanity limits that catch a slipped decimal point: SPH within ±30.00, CYL within ±10.00, ADD +0.25 to +4.00, binocular PD 40 to 85 mm, monocular PD 20 to 45 mm, fitting and segment height 8 to 40 mm. These are this tool's own bounds, not clinical limits. A real prescription outside them goes in the notes and to the lab by hand.</li>
+      <li>The lab order layout is <strong>this tool's own working layout</strong>. No lab or regulator prescribes it. Check it against your lab's own order form the first time.</li>
+      <li>Warranty months are your shop's terms. The tool works out the dates and does not decide whether a remake is free.</li>
+      <li>The <code>sms:</code> link follows RFC 5724. The WhatsApp link follows WhatsApp's documented <code>wa.me/&lt;number&gt;?text=</code> form.</li>
+    </ul>
+
+    <h2>Install &amp; run</h2>
+    <pre tabindex="0"># with Go 1.25 or later
+go build -o optical-shop-spectacle-rx-lens-lab .
+./optical-shop-spectacle-rx-lens-lab -addr 127.0.0.1:8080 -data ./optical-shop-spectacle-rx-lens-lab-data.json
+# then open http://127.0.0.1:8080 in a browser on the same machine</pre>
+    <p>Set the shop name and country under <em>Shop &amp; data</em> first. The country decides how a local mobile number is read: 98765 43210 becomes +91 98765 43210 in India, and 0917 123 4567 becomes +63 917 123 4567 in the Philippines. A number written with + and a country code is kept as written.</p>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, created only when you first save something. It holds customers' names, mobile numbers and prescriptions, which are health information. The file is written readable only by the computer account that runs the tool. Anyone who can sign in to that account, or copy the file, can read it. The ready message names the job and the shop and nothing of the prescription, because whoever picks up the phone can read an SMS. A damaged or empty file is refused at start-up with its path named; it is never opened as an empty book.</p>
+
+    <h2>Related tools for clinics</h2>
+    <p><a href="https://sreenivas-sadhu-prabhakara.github.io/chronic-refill-reminder/">Chronic Refill Reminder</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/abha-linked-solo-clinic-emr/">ABHA-Linked Solo Clinic EMR</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/clinic-token-queue-board/">Clinic Token &amp; Queue Board</a></p>
+
+    <div class="note">
+      <p><strong>What it does not do.</strong> It does not examine eyes or write prescriptions: it records what a licensed practitioner wrote. It does not know lens catalogues, prices or a lab's own product codes. It does not check finished lenses: you check them on the lensmeter and tick that you did. It sends no message, has no cross-device sync, and talks to no lab system. It keeps one shop's book on one computer.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

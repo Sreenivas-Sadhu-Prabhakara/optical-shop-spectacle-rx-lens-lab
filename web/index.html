@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Optical Shop: Spectacle Rx &amp; Lens-Lab Orders · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Rx &amp; Lab Orders <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your book is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero compact">
+    <p class="eyebrow">Optical shops · India and the Philippines</p>
+    <h1>Spectacle prescriptions, lab orders and job status</h1>
+    <p class="lede">Record the prescription per eye, send the lab an order with every parameter it needs, follow the job from ordered to collected, tell the customer when it is ready, and find the Rx and warranty again at the next visit.</p>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="jobs" aria-pressed="true">Jobs</button>
+    <button type="button" data-tab="customers" aria-pressed="false">Customers &amp; Rx</button>
+    <button type="button" data-tab="order" aria-pressed="false">New lab order</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Shop &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+  <p class="note setup" id="setup-note" hidden>Set the shop name and country under <strong>Shop &amp; data</strong> first. The country decides how a mobile number like 98765 43210 or 0917 123 4567 is read, and the shop name goes on every order and message.</p>
+
+  <!-- ───────── jobs ───────── -->
+  <section class="card panel" id="panel-jobs">
+    <h2>Jobs, ready first</h2>
+    <div class="counts" id="job-counts"></div>
+    <div class="field narrow">
+      <label for="job-filter">Show</label>
+      <select id="job-filter">
+        <option value="open">Open jobs (not collected or cancelled)</option>
+        <option value="">Every job</option>
+        <option value="ready">Ready for collection</option>
+        <option value="fitted">Fitted</option>
+        <option value="at-lab">At the lab</option>
+        <option value="ordered">Ordered</option>
+        <option value="collected">Collected</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <ul class="cards" id="job-list"></ul>
+    <p class="empty" id="job-empty" hidden>No jobs here yet. A job starts from a customer's prescription: open <strong>Customers &amp; Rx</strong>, find or add the customer, record the prescription, then choose <em>Order on this Rx</em>.</p>
+
+    <p class="empty" id="job-none-match" hidden>No jobs match this choice. Choose <em>Every job</em> to see the rest.</p>
+
+    <div id="job-detail" hidden>
+      <h3 class="sub" id="job-title"></h3>
+      <div id="job-warnings"></div>
+      <dl class="facts" id="job-facts"></dl>
+
+      <div class="subcard" id="job-message" hidden>
+        <h4>Tell the customer it is ready</h4>
+        <p class="msg" id="msg-text"></p>
+        <p class="hint">These open your own phone's SMS or WhatsApp with the message filled in. This tool sends nothing: after you have pressed send on your phone, mark it here.</p>
+        <div class="btnrow">
+          <a class="btn primary" id="msg-sms" href="#">Open SMS</a>
+          <a class="btn ghost" id="msg-wa" href="#" rel="noopener noreferrer" target="_blank">Open WhatsApp</a>
+        </div>
+        <div class="row2 mark">
+          <div class="field">
+            <label for="msg-channel">I told the customer by</label>
+            <select id="msg-channel">
+              <option value="">Choose how</option>
+              <option value="sms">SMS</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="call">Phone call</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label-sp" aria-hidden="true">&nbsp;</span>
+            <button class="btn ghost" type="button" id="msg-mark">Mark as told</button>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="msg-blocked" hidden></p>
+
+      <div class="subcard" id="job-move">
+        <h4>Record the next step</h4>
+        <div id="move-fields">
+        <div class="row2">
+          <div class="field">
+            <label for="move-status">New status</label>
+            <select id="move-status"></select>
+          </div>
+          <div class="field">
+            <label for="move-on">On <span class="hint">empty means today</span></label>
+            <div class="inp"><input type="date" id="move-on"></div>
+          </div>
+        </div>
+        <label class="check" id="move-check-wrap" hidden><input type="checkbox" id="move-checked"> I checked the finished lenses against this order: power and axis on the lensmeter, PD and heights on the frame.</label>
+        <div class="field">
+          <label for="move-note">Note <span class="hint">needed when cancelling or taking a step back</span></label>
+          <input type="text" id="move-note" maxlength="300">
+        </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" type="button" id="move-save">Record step</button>
+          <button class="btn ghost" type="button" id="move-undo">Take back the latest step</button>
+          <button class="btn ghost" type="button" id="job-remake">Open a remake</button>
+        </div>
+      </div>
+      <p class="note" id="job-closed" hidden>This job is closed. To make the glasses again, for a warranty claim or a wrong power, open a remake: it keeps this job and links the two.</p>
+
+      <h4>History <span class="hint">entries are only added, never changed; a step taken back stays, struck through</span></h4>
+      <ol class="timeline" id="job-timeline"></ol>
+
+      <h4>Lab order</h4>
+      <p class="hint" id="layout-note"></p>
+      <div class="order" id="job-order" role="region" aria-label="Lab order text" tabindex="0"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="order-print">Print order</button>
+        <button class="btn ghost" type="button" id="order-copy">Copy as text</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── customers ───────── -->
+  <section class="card panel" id="panel-customers" hidden>
+    <h2>Customers and their prescriptions</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="cust-q">Find by name or mobile number</label>
+        <input type="text" id="cust-q" placeholder="e.g. part of a name or the last digits" autocomplete="off">
+      </div>
+      <div class="field">
+        <span class="label-sp" aria-hidden="true">&nbsp;</span>
+        <button class="btn ghost" type="button" id="cust-new-btn">Add a customer</button>
+      </div>
+    </div>
+
+    <form class="subcard" id="cust-form" hidden>
+      <h4 id="cust-form-title">New customer</h4>
+      <div class="row2">
+        <div class="field">
+          <label for="cust-name">Name</label>
+          <input type="text" id="cust-name" maxlength="120" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cust-phone">Mobile <span class="hint" id="cust-phone-hint"></span></label>
+          <input type="tel" id="cust-phone" maxlength="30" autocomplete="off">
+        </div>
+      </div>
+      <div id="cust-lookalikes"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="cust-save">Save customer</button>
+        <button class="btn ghost" type="button" id="cust-anyway" hidden>Save anyway: this is a different person</button>
+        <button class="btn ghost" type="button" id="cust-cancel">Cancel</button>
+      </div>
+    </form>
+
+    <ul class="cards" id="cust-list"></ul>
+    <p class="empty" id="cust-empty" hidden>No customers match. Add one with the button above.</p>
+
+    <div id="cust-detail" hidden>
+      <h3 class="sub" id="cust-title"></h3>
+      <p class="hint" id="cust-contact"></p>
+      <div id="cust-alike"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="cust-edit">Correct name or number</button>
+        <button class="btn primary" type="button" id="rx-new-btn">Record a prescription</button>
+      </div>
+
+      <form class="subcard" id="rx-form" hidden>
+        <h4 id="rx-form-title">New prescription</h4>
+        <p class="hint">Type it exactly as the slip says. Write every power with its sign (+ or −) and write <em>plano</em> for a zero sphere. Leave CYL and axis empty if there is no cylinder.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="rx-exam">Exam date on the slip</label>
+            <div class="inp"><input type="date" id="rx-exam"></div>
+          </div>
+          <div class="field">
+            <label for="rx-prescriber">Prescribed by <span class="hint">name and registration no.</span></label>
+            <input type="text" id="rx-prescriber" maxlength="120">
+          </div>
+        </div>
+        <fieldset class="eye" id="rx-right">
+          <legend>Right eye (R / OD)</legend>
+          <div class="eyegrid">
+            <div class="field"><label for="rx-right-sph">SPH</label><input type="text" id="rx-right-sph" data-eye="right" data-k="sph" placeholder="-2.25" autocomplete="off"></div>
+            <div class="field"><label for="rx-right-cyl">CYL</label><input type="text" id="rx-right-cyl" data-eye="right" data-k="cyl" placeholder="-0.75" autocomplete="off"></div>
+            <div class="field"><label for="rx-right-axis">AXIS °</label><input type="text" id="rx-right-axis" data-eye="right" data-k="axis" placeholder="90" autocomplete="off"></div>
+            <div class="field"><label for="rx-right-add">ADD</label><input type="text" id="rx-right-add" data-eye="right" data-k="add" placeholder="+2.00" autocomplete="off"></div>
+          </div>
+          <details class="prism"><summary>Prism, if the slip has one</summary>
+            <div class="eyegrid">
+              <div class="field"><label for="rx-right-prismH">Prism Δ</label><input type="text" id="rx-right-prismH" data-eye="right" data-k="prismH" autocomplete="off"></div>
+              <div class="field"><label for="rx-right-baseH">Base</label><select id="rx-right-baseH" data-eye="right" data-k="baseH"><option value="">none</option><option value="in">in</option><option value="out">out</option></select></div>
+              <div class="field"><label for="rx-right-prismV">Prism Δ</label><input type="text" id="rx-right-prismV" data-eye="right" data-k="prismV" autocomplete="off"></div>
+              <div class="field"><label for="rx-right-baseV">Base</label><select id="rx-right-baseV" data-eye="right" data-k="baseV"><option value="">none</option><option value="up">up</option><option value="down">down</option></select></div>
+            </div>
+          </details>
+        </fieldset>
+        <fieldset class="eye" id="rx-left">
+          <legend>Left eye (L / OS)</legend>
+          <div class="eyegrid">
+            <div class="field"><label for="rx-left-sph">SPH</label><input type="text" id="rx-left-sph" data-eye="left" data-k="sph" placeholder="-2.00" autocomplete="off"></div>
+            <div class="field"><label for="rx-left-cyl">CYL</label><input type="text" id="rx-left-cyl" data-eye="left" data-k="cyl" placeholder="-0.50" autocomplete="off"></div>
+            <div class="field"><label for="rx-left-axis">AXIS °</label><input type="text" id="rx-left-axis" data-eye="left" data-k="axis" placeholder="180" autocomplete="off"></div>
+            <div class="field"><label for="rx-left-add">ADD</label><input type="text" id="rx-left-add" data-eye="left" data-k="add" placeholder="+2.00" autocomplete="off"></div>
+          </div>
+          <details class="prism"><summary>Prism, if the slip has one</summary>
+            <div class="eyegrid">
+              <div class="field"><label for="rx-left-prismH">Prism Δ</label><input type="text" id="rx-left-prismH" data-eye="left" data-k="prismH" autocomplete="off"></div>
+              <div class="field"><label for="rx-left-baseH">Base</label><select id="rx-left-baseH" data-eye="left" data-k="baseH"><option value="">none</option><option value="in">in</option><option value="out">out</option></select></div>
+              <div class="field"><label for="rx-left-prismV">Prism Δ</label><input type="text" id="rx-left-prismV" data-eye="left" data-k="prismV" autocomplete="off"></div>
+              <div class="field"><label for="rx-left-baseV">Base</label><select id="rx-left-baseV" data-eye="left" data-k="baseV"><option value="">none</option><option value="up">up</option><option value="down">down</option></select></div>
+            </div>
+          </details>
+        </fieldset>
+        <div class="eyegrid">
+          <div class="field"><label for="rx-pd">PD, distance <span class="hint">mm, both eyes</span></label><input type="text" id="rx-pd" placeholder="64" autocomplete="off"></div>
+          <div class="field"><label for="rx-pdr">or right <span class="hint">mm</span></label><input type="text" id="rx-pdr" placeholder="32" autocomplete="off"></div>
+          <div class="field"><label for="rx-pdl">and left <span class="hint">mm</span></label><input type="text" id="rx-pdl" placeholder="32" autocomplete="off"></div>
+          <div class="field"><label for="rx-pdn">Near PD <span class="hint">mm</span></label><input type="text" id="rx-pdn" placeholder="61" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="rx-notes">Other notes on the slip</label>
+          <input type="text" id="rx-notes" maxlength="300">
+        </div>
+        <div class="field" id="rx-reason-wrap" hidden>
+          <label for="rx-reason">Why is this prescription being corrected?</label>
+          <input type="text" id="rx-reason" maxlength="300" placeholder="e.g. axis misread from the slip">
+        </div>
+        <div id="rx-check-out"></div>
+        <div class="btnrow">
+          <button class="btn ghost" type="submit" id="rx-check">Check and read back</button>
+          <button class="btn primary" type="button" id="rx-save" disabled>Save prescription</button>
+          <button class="btn ghost" type="button" id="rx-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <h4>Prescriptions, newest exam first</h4>
+      <ul class="cards" id="rx-list"></ul>
+      <p class="empty" id="rx-empty" hidden>No prescription recorded yet.</p>
+      <h4>Jobs</h4>
+      <ul class="cards" id="cust-jobs"></ul>
+      <p class="empty" id="cust-jobs-empty" hidden>No jobs yet.</p>
+    </div>
+  </section>
+
+  <!-- ───────── new order ───────── -->
+  <section class="card panel" id="panel-order" hidden>
+    <h2>New lab order</h2>
+    <p class="empty" id="order-none">An order is made on one prescription. Open <strong>Customers &amp; Rx</strong>, find the customer, and choose <em>Order on this Rx</em> beside the prescription; this form then fills in the customer and the Rx for you.</p>
+    <form id="order-form" hidden>
+      <div class="subcard">
+        <h4 id="order-for"></h4>
+        <ul class="readback" id="order-rx"></ul>
+        <p class="note" id="order-remake" hidden></p>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="o-eyes">Make</label><select id="o-eyes"></select></div>
+        <div class="field"><label for="o-design">Lens design</label><select id="o-design"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="o-index">Index</label><select id="o-index"></select></div>
+        <div class="field"><label for="o-material">Material or brand <span class="hint">optional</span></label><input type="text" id="o-material" maxlength="120" placeholder="e.g. polycarbonate"></div>
+      </div>
+      <fieldset class="coats">
+        <legend>Coatings and treatments</legend>
+        <div id="o-coatings"></div>
+      </fieldset>
+      <div class="row3">
+        <div class="field"><label for="o-tint">Tint</label><select id="o-tint"></select></div>
+        <div class="field"><label for="o-tint-colour">Tint colour</label><input type="text" id="o-tint-colour" maxlength="40"></div>
+        <div class="field"><label for="o-tint-pct">Tint depth <span class="hint">%</span></label><input type="text" id="o-tint-pct" maxlength="4"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="o-fhr">Right fitting / segment height <span class="hint">mm</span></label><input type="text" id="o-fhr" maxlength="6"></div>
+        <div class="field"><label for="o-fhl">Left fitting / segment height <span class="hint">mm</span></label><input type="text" id="o-fhl" maxlength="6"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="o-frame">Frame <span class="hint">brand and model</span></label><input type="text" id="o-frame" maxlength="120"></div>
+        <div class="field"><label for="o-frame-colour">Frame colour</label><input type="text" id="o-frame-colour" maxlength="60"></div>
+        <div class="field"><label for="o-frame-size">Size <span class="hint">eye-bridge-temple</span></label><input type="text" id="o-frame-size" maxlength="30" placeholder="e.g. 52-18-140"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="o-frame-own"> The customer's own frame</label>
+      <div class="row3">
+        <div class="field"><label for="o-lab">Lab</label><input type="text" id="o-lab" maxlength="120" list="o-labs"><datalist id="o-labs"></datalist></div>
+        <div class="field"><label for="o-wl">Lens warranty <span class="hint">months, your terms</span></label><input type="text" id="o-wl" maxlength="2"></div>
+        <div class="field"><label for="o-wf">Frame warranty <span class="hint">months, your terms</span></label><input type="text" id="o-wf" maxlength="2"></div>
+      </div>
+      <div class="field" id="o-remake-wrap" hidden>
+        <label for="o-remake-reason">Why is it being remade?</label>
+        <input type="text" id="o-remake-reason" maxlength="300" placeholder="e.g. wrong axis from the lab, customer cannot adapt">
+      </div>
+      <div class="field"><label for="o-notes">Notes to the lab</label><input type="text" id="o-notes" maxlength="300"></div>
+      <div id="order-check-out"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="submit" id="order-check">Check order</button>
+        <button class="btn primary" type="button" id="order-save" disabled>Save and open the job</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Shop details and your data</h2>
+    <form id="settings-form">
+      <div class="row2">
+        <div class="field"><label for="s-name">Shop name</label><input type="text" id="s-name" maxlength="120"></div>
+        <div class="field"><label for="s-phone">Shop phone <span class="hint">goes in the ready message</span></label><input type="text" id="s-phone" maxlength="40"></div>
+      </div>
+      <div class="field narrow">
+        <label for="s-country">Country <span class="hint">how a local mobile number is read</span></label>
+        <select id="s-country">
+          <option value="">Choose the country</option>
+          <option value="IN">India (+91)</option>
+          <option value="PH">Philippines (+63)</option>
+        </select>
+      </div>
+      <p class="hint">Changing the country does not change numbers already saved: each is stored in full international form when it is typed, and shown that way so you can see it is right.</p>
+      <div class="btnrow"><button class="btn primary" type="submit">Save shop details</button></div>
+    </form>
+    <h3 class="sub">Where your data is</h3>
+    <p class="prose-p">Everything is in one file on this computer: <code id="s-file"></code>. It holds your customers' names, mobile numbers and prescriptions, which are health information. The file is readable only by the computer account that runs this tool, and anyone who can sign in to that account or copy the file can read it. Back it up by copying that file somewhere safe while the tool is stopped. Nothing is sent anywhere: the ready message is opened in your own phone's SMS or WhatsApp, and you send it.</p>
+    <p class="prose-p">This tool keeps one shop's book on one computer. Two computers do not share it, and opening it in two browser windows at once can make one window show old figures until it is reloaded.</p>
+    <p class="prose-p">Other Open MSME tools for clinics and pharmacies: <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">the full catalogue</a>.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence · runs on your own machine</span>
+    <span>Today on this computer: <span id="today"></span></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

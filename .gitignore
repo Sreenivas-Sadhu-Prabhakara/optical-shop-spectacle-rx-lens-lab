@@ -1,0 +1,16 @@
+# the built binary
+/optical-shop-spectacle-rx-lens-lab
+/optical-shop-spectacle-rx-lens-lab.exe
+
+# the shop's book: customers' prescriptions, never commit it
+*-data.json
+*-data.json.tmp-*
+
+# scratch for test runs and the gate
+.tmp/
+
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
